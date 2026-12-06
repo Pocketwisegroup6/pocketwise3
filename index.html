@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PocketWise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f2ff;--card:#fff;--ink:#1d1445;--mute:#6b6591;--line:#e4e0f7;--pri:#5b3df5;--pri2:#8a6dff;--mint:#12b886;--sun:#ffb703;--red:#e5384f;--hero1:#2a1a78;--hero2:#5b3df5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120d2b;--card:#1c1540;--ink:#f1eeff;--mute:#a79fd6;--line:#30276a;--hero1:#1a1050;--hero2:#4a30d8}}
+:root[data-theme="dark"]{--bg:#120d2b;--card:#1c1540;--ink:#f1eeff;--mute:#a79fd6;--line:#30276a;--hero1:#1a1050;--hero2:#4a30d8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'DM Sans',system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.btn{background:var(--pri);color:#fff;padding:13px 22px;border-radius:14px;font-weight:700}
+.btn:hover{background:var(--pri2)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--pri);border:1.5px solid var(--line)}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:10px}
+.link{background:none;color:var(--pri);font-weight:700;padding:4px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{border-color:var(--pri);outline:0}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.err{color:var(--red);font-size:14px;margin:8px 0}.ok{color:var(--mint);font-size:14px;margin:8px 0}
+.mute{color:var(--mute);font-size:14px}
+/* splash */
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,var(--hero2),var(--hero1) 70%);color:#fff}
+.splash h1{font-size:clamp(40px,9vw,72px);font-weight:800}.splash p{max-width:420px;opacity:.85;margin:10px 0 26px}
+.splash .btn{background:var(--sun);color:#2a1a00;font-size:18px;padding:15px 34px;border-radius:999px}
+.stage{position:relative;width:260px;height:230px}
+.pig{position:absolute;left:30px;bottom:0;animation:bob 2.4s ease-in-out infinite}
+.coin{position:absolute;left:112px;top:-30px;width:38px;height:38px;border-radius:50%;background:var(--sun);border:3px solid #e09b00;color:#7a4a00;font:800 18px/32px 'Bricolage Grotesque',sans-serif;opacity:0;animation:drop 3.6s ease-in infinite}
+.coin:nth-of-type(2){animation-delay:1.2s;left:96px}.coin:nth-of-type(3){animation-delay:2.4s;left:128px}
+.eye{animation:blink 4s infinite;transform-origin:150px 92px}
+@keyframes drop{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}55%{transform:translateY(62px) rotate(360deg);opacity:1}60%,100%{transform:translateY(70px) scale(.3);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.coin{opacity:1}}
+/* auth */
+.auth{max-width:420px;margin:0 auto;padding:28px 16px}
+.brand{display:flex;gap:10px;align-items:center;font:800 24px 'Bricolage Grotesque',sans-serif;margin-bottom:18px}
+.tabs{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:8px}
+.tabs button{flex:1;padding:10px;border-radius:11px;background:none;color:var(--mute);font-weight:700}
+.tabs button.on{background:var(--card);color:var(--ink)}
+/* app */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;max-width:150px;background:none;color:var(--mute);padding:8px 4px;border-radius:12px;font-size:13px;font-weight:700}
+.nav button.on{background:var(--pri);color:#fff}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:26px;padding:24px;margin-bottom:16px}
+.hero .big{font:800 clamp(34px,8vw,52px)/1.1 'Bricolage Grotesque',sans-serif;margin:4px 0 14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 14px;font-size:14px}
+.chip b{display:block;font-size:17px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .5s}
+.bar.warn i{background:var(--sun)}.bar.over i{background:var(--red)}
+.alert{border-radius:16px;padding:12px 16px;margin-bottom:10px;font-weight:500;border:1.5px solid}
+.alert.over{background:color-mix(in srgb,var(--red) 12%,var(--card));border-color:var(--red)}
+.alert.warn{background:color-mix(in srgb,var(--sun) 16%,var(--card));border-color:var(--sun)}
+.tip{background:color-mix(in srgb,var(--mint) 14%,var(--card));border-color:var(--mint)}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.item:last-child{border:0}.amt{font-weight:700}
+.cat{margin:14px 0}.cat .row{justify-content:space-between;margin-bottom:6px}
+.nav button{font-size:11px;padding:8px 2px}.nav button.on{background:var(--pri)}</style></head><body><div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>/* ===== CLOUD SYNC SETUP (see FIREBASE_SETUP.md) =====
+Paste your Firebase web config between the braces below. While apiKey is empty the app
+still works, but accounts stay on one device only. */
+const FIREBASE_CONFIG={apiKey:'',authDomain:'',projectId:'',appId:''};
+const CATS=['Food','Rent','Transport','Books','Fun','Recharge','Health','Other'];
+const QS=['What was the name of your first pet?','What is your mother’s maiden name?','What was your first school’s name?','What is your favourite teacher’s name?','In which city were you born?'];
+const KEY='pocketwise_v4';let mem={users:{},cur:null};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||mem}catch(e){return mem}};
+let db=load(),ref=null,pushT=0,sync='local';
+const payload=()=>JSON.stringify({users:db.users,fb:db.fb||[],bl:db.bl||[],ts:db.ts||0});
+const push=()=>{cloudPush();if(!ref)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{await ref.set({blob:payload(),ts:db.ts});sync='synced'}catch(e){sync='local'}},700)};
+/* Cloud accounts: Firebase Auth (email + password) and one Firestore document per signed-in user */
+const CLOUD=!!(FIREBASE_CONFIG.apiKey&&window.firebase),DEMO='demo@pocketwise.com';
+let fbAuth=null,fbDb=null,cUid=null,cUnsub=null,cT=0,cLast=0;
+if(CLOUD){try{firebase.initializeApp(FIREBASE_CONFIG);fbAuth=firebase.auth();fbDb=firebase.firestore()}catch(e){console.error('Firebase setup failed',e)}}
+const cloudOn=()=>!!(CLOUD&&fbAuth&&fbDb);
+const cloudDoc=()=>fbDb.collection('pocketwise').doc(cUid);
+function cloudPush(){if(!cUid||!cloudOn()||!db.cur||db.cur===DEMO||!db.users[db.cur])return;clearTimeout(cT);const em=db.cur;cT=setTimeout(async()=>{try{const t=Date.now();cLast=t;await cloudDoc().set({email:em,ts:t,user:JSON.stringify(db.users[em])});sync='synced'}catch(e){console.error('Cloud save failed',e);sync='local'}},600)}
+function cloudAdopt(em,raw){let u;try{u=JSON.parse(raw)}catch(e){return false}if(!u||typeof u!=='object')return false;
+ u.tx=Array.isArray(u.tx)?u.tx:[];u.budgets=Object.assign(zero(),u.budgets||{});db.users[em]=u;mem=db;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}return true}
+function cloudStop(){if(cUnsub){try{cUnsub()}catch(e){}}cUnsub=null;cUid=null;clearTimeout(cT)}
+/* Start listening to this person's cloud copy. Newer copy wins; first login uploads this device's copy. */
+async function cloudStart(user,em){cloudStop();cUid=user.uid;
+ try{const s=await cloudDoc().get();if(s.exists){const d=s.data();if(d.email===em||!d.email)cloudAdopt(em,d.user);cLast=d.ts||0}else if(db.users[em]){cloudPush()}sync='synced'}catch(e){console.error('Cloud read failed',e);sync='local'}
+ try{cUnsub=cloudDoc().onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const d=s.data();if(!d||(d.ts||0)<=cLast||db.cur!==em)return;if(cloudAdopt(em,d.user)){cLast=d.ts;if(!typing()&&view==='app')render()}},e=>{console.error(e);sync='local'})}catch(e){}}
+function authMsg(e){const c=e&&e.code||'';
+ if(c==='auth/email-already-in-use')return'That email already has an account. Use Log in.';
+ if(c==='auth/weak-password')return'Password needs at least 6 characters.';
+ if(c==='auth/invalid-email')return'Enter a valid email address.';
+ if(c==='auth/too-many-requests')return'Too many attempts. Wait a few minutes and try again.';
+ if(c==='auth/network-request-failed')return'No internet connection. Check it and try again.';
+ if(c==='auth/operation-not-allowed')return'Email sign-in is not switched on in Firebase yet. See FIREBASE_SETUP.md.';
+ if(['auth/user-not-found','auth/wrong-password','auth/invalid-credential','auth/invalid-login-credentials'].includes(c))return'Email or password is incorrect.';
+ return'Could not reach the sync service. Try again.'}
+if(CLOUD&&fbAuth)fbAuth.onAuthStateChanged(u=>{if(u&&db.cur&&db.cur!==DEMO&&norm(u.email||'')===db.cur&&!cUid)cloudStart(u,db.cur).then(()=>{if(!typing()&&view==='app')render()})});
+const save=()=>{db.ts=Date.now();mem=db;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}push()};
+const syncTxt=()=>cloudOn()?'Your account syncs across all your devices':(sync==='synced'?'Synced across your devices':'Cloud sync is not set up: accounts stay on this device only');
+const typing=()=>{const a=document.activeElement;return a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)};
+const adopt=r=>{const cur=db.cur;db={users:r.users||{},fb:r.fb||[],bl:r.bl||[],ts:r.ts,cur:r.users&&r.users[cur]?cur:null};mem=db;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+async function pull(){if(!ref)return;try{const s=await ref.get();if(s.exists){const r=JSON.parse(s.data().blob);if((r.ts||0)>(db.ts||0)){adopt(r);if(!typing())render()}else if((r.ts||0)<(db.ts||0))push()}else push();sync='synced'}catch(e){}}
+async function initSync(){try{if(!(window.claude&&claude.use))return;const r=await Promise.all([claude.use('db'),claude.use('user')]);if(!r[0]||!r[1])return;const id=await r[1].id();ref=r[0].doc('data/users/'+id+'/pocketwise');sdb=r[0];try{sdb.collection('feedback').onSnapshot(s=>{fbS=s.docs.map(d=>d.data());if(tab==='feedback'&&!typing())render()},()=>{sdb=null});sdb.collection('backlog').onSnapshot(s=>{blS=s.docs.map(d=>d.data()).sort((a,b)=>(a.at||0)-(b.at||0));if(tab==='feedback'&&!typing())render()},()=>{sdb=null})}catch(e){sdb=null}await pull();if(!typing())render();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}catch(e){}}
+const rnd=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+async function hsh(s,salt){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x:'+salt+':'+s}}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>{const r=Math.round((+n||0)*100)/100,a=Math.abs(r);return (r<0?'−':'')+'₹'+(a%1===0?a.toLocaleString('en-IN'):a.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}))};
+const norm=s=>s.trim().toLowerCase();
+let view='splash',tab='home',mode='login',msg='',err='',fp={step:1},mon='',xt='expense',dr={},rm={t:'',ok:false},rsAsk='';
+const U=()=>db.users[db.cur];
+const today=()=>new Date().toLocaleDateString('en-CA'),CUR=()=>today().slice(0,7);
+const inM=(u,m,t)=>u.tx.filter(x=>x.type===t&&x.date.slice(0,7)===m);
+const sum=a=>a.reduce((s,x)=>s+x.amt,0);
+const spentBy=(u,m)=>{const r={};CATS.forEach(c=>r[c]=0);inM(u,m,'expense').forEach(x=>r[x.cat]=(r[x.cat]||0)+x.amt);return r};
+const zero=()=>Object.fromEntries(CATS.map(c=>[c,0]));
+const B=(u,m)=>{m=m||CUR();const bm=u.bm||{};if(bm[m])return bm[m];const ks=Object.keys(bm).filter(k=>k<m).sort();return ks.length?bm[ks[ks.length-1]]:(u.budgets||zero())};
+const stats=u=>{const m=CUR(),sp=spentBy(u,m),spent=sum(inM(u,m,'expense')),inc=sum(inM(u,m,'income')),b=B(u,m),bud=CATS.reduce((a,c)=>a+(b[c]||0),0),carry=sum(inM(u,m,'income').filter(x=>x.carry)),sv=sum(inM(u,m,'saving')),avail=inc-spent;return{sp,spent,inc,bud,carry,sv,avail,free:avail-sv,b}};
+const mlabel=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleString('en-IN',{month:'long',year:'numeric'});
+function pig(){return `<div class="stage" aria-hidden="true"><div class="coin">₹</div><div class="coin">₹</div><div class="coin">₹</div>
+<svg class="pig" width="200" height="150" viewBox="0 0 200 150"><ellipse cx="45" cy="70" rx="12" ry="9" fill="#ff8fb1" transform="rotate(-30 45 70)"/>
+<rect x="60" y="115" width="20" height="28" rx="8" fill="#ff8fb1"/><rect x="115" y="115" width="20" height="28" rx="8" fill="#ff8fb1"/>
+<ellipse cx="95" cy="82" rx="68" ry="50" fill="#ffa6c4"/><path d="M118 40l12-22 18 24z" fill="#ff8fb1"/>
+<ellipse cx="160" cy="92" rx="26" ry="20" fill="#ff8fb1"/><circle cx="153" cy="92" r="4" fill="#a8335c"/><circle cx="168" cy="92" r="4" fill="#a8335c"/>
+<g class="eye"><circle cx="140" cy="70" r="6" fill="#2a1a78"/><circle cx="142" cy="68" r="2" fill="#fff"/></g>
+<rect x="78" y="36" width="34" height="7" rx="3.5" fill="#a8335c"/><circle cx="125" cy="84" r="8" fill="#ff7aa3" opacity=".6"/></svg></div>`}
+
+function render(){const a=$('#app');
+ if(view==='splash'){a.innerHTML=`<div class="splash">${pig()}<h1>PocketWise</h1><p>Meet Penny. She helps students stretch every rupee, track spending and save for what matters.</p><button class="btn" id="go">Get started</button></div>`;$('#go').onclick=()=>{view=db.cur&&U()?'app':'auth';render()};return}
+ if(view==='auth'){a.innerHTML=authHTML();bindAuth();return}
+ a.innerHTML=appHTML();bindApp()}
+
+/* Account transfer between devices (no server needed) */
+const fin=x=>{x=+x;return isFinite(x)?x:0},isD=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')&&validDate(d),isM=m=>/^\d{4}-\d{2}$/.test(m||''),str=x=>String(x==null?'':x).slice(0,200);
+function cleanUser(o){const u={name:str(o.name).trim()||'Student',salt:str(o.salt),pw:str(o.pw),q:str(o.q),a:str(o.a),budgets:zero(),tx:[],rec:[],goal:null};
+ CATS.forEach(c=>u.budgets[c]=Math.max(0,fin(o.budgets&&o.budgets[c])));
+ if(o.bm&&typeof o.bm==='object'){u.bm={};Object.keys(o.bm).filter(isM).forEach(m=>{const b=zero();CATS.forEach(c=>b[c]=Math.max(0,fin(o.bm[m]&&o.bm[m][c])));u.bm[m]=b})}
+ (Array.isArray(o.tx)?o.tx:[]).forEach(x=>{if(!x||!['expense','income','saving'].includes(x.type)||!isD(x.date)||!(fin(x.amt)>0))return;
+  const t={id:fin(x.id)||Date.now(),type:x.type,cat:x.type==='expense'?(CATS.includes(x.cat)?x.cat:'Other'):str(x.cat),amt:fin(x.amt),note:str(x.note),date:x.date};if(x.carry)t.carry=true;if(x.ref)t.ref=str(x.ref);u.tx.push(t)});
+ (Array.isArray(o.rec)?o.rec:[]).forEach(r=>{if(r&&CATS.includes(r.cat)&&fin(r.amt)>0&&fin(r.day)>=1&&fin(r.day)<=28&&isM(r.last))u.rec.push({id:fin(r.id)||Date.now(),cat:r.cat,amt:fin(r.amt),note:str(r.note),day:Math.floor(fin(r.day)),on:!!r.on,last:r.last})});
+ if(Array.isArray(o.bugs))u.bugs=o.bugs.slice(0,200).filter(x=>x&&typeof x==='object');
+ if(o.goal&&fin(o.goal.target)>0&&isD(o.goal.date))u.goal={name:str(o.goal.name),target:fin(o.goal.target),saved:Math.max(0,fin(o.goal.saved)),date:o.goal.date};
+ return u}
+const backupText=()=>JSON.stringify({app:'pocketwise',v:1,email:db.cur,saved:new Date().toISOString(),user:U()});
+const BADBK='That is not a PocketWise backup. Choose the file you downloaded, or paste its full text.';
+function restoreAccount(txt){let o;try{o=JSON.parse(txt)}catch(e){return{t:BADBK,ok:false}}
+ const e=norm(str(o&&o.email));
+ if(!o||o.app!=='pocketwise'||!o.user||typeof o.user!=='object'||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||!o.user.pw||!o.user.salt||!o.user.a)return{t:BADBK,ok:false};
+ if(e==='demo@pocketwise.com')return{t:'The demo account already works on every device. Use Try the demo account.',ok:false};
+ if(db.users[e]&&rsAsk!==e){rsAsk=e;return{t:'An account for '+e+' already exists on this device. Press Restore account again to replace it with the backup.',ok:false}}
+ db.users[e]=cleanUser(o.user);rsAsk='';save();dr={e};return{t:'Account restored. Log in with your usual password.',ok:true}}
+function restoreHTML(){return `<details style="margin-top:14px" ${rm.t||dr.rt?'open':''}><summary style="cursor:pointer;font-weight:700;color:var(--pri)">Restore a backup from another device</summary>
+ <p class="mute">On your other device open Tips, then Move to another device, and download a backup. Choose that file here.</p>
+ <input id="rsf" type="file" accept=".json,application/json,.txt" aria-label="Backup file"><label for="rst">Or paste the backup text</label><textarea id="rst" rows="4" style="width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:inherit">${esc(dr.rt||'')}</textarea>
+ <div class="${rm.ok?'ok':'err'}" id="rsm">${esc(rm.t)}</div><button class="btn ghost" id="rsb" style="width:100%">Restore account</button></details>`}
+const backupCard=()=>db.cur==='demo@pocketwise.com'?'':`<div class="card"><h3>Move to another device</h3><p class="mute">Your entries are saved in this browser only. To use your account on another phone or computer, download a backup, send the file to yourself, then on the other device choose Log in, Restore a backup. Keep the file private because it holds your entries.</p>
+ <div class="row"><button class="btn sm" id="bk">Download backup</button><button class="btn ghost sm" id="bkc">Copy backup text</button></div><div class="ok" id="bkm"></div><textarea id="bkx" readonly rows="5" style="display:none;width:100%;margin-top:8px;border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)"></textarea></div>`;
+
+function authHTML(){
+ if(mode==='forgot')return `<div class="auth"><div class="brand">👛 PocketWise</div><div class="mute" style="margin:-8px 0 12px">${syncTxt()}</div><div class="card"><h2>Reset password</h2>
+ ${cloudOn()?`<p class="mute">Enter your email and we will send you a link to choose a new password.</p><label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" value="${esc(dr.fe||'')}"><div class="err">${esc(err)}</div><button class="btn" id="f1">Send reset link</button>`:fp.step===1?`<label for="fe">Your email</label><input id="fe" type="email" autocomplete="email" value="${esc(dr.fe||'')}"><div class="err">${esc(err)}</div><button class="btn" id="f1">Continue</button>`
+ :`<p class="mute">Answer your security question, then choose a new password.</p><label>${esc(db.users[fp.email].q)}</label><input id="fa" placeholder="Your answer" value="${esc(dr.fa||'')}"><label for="fn">New password</label><input id="fn" type="password" minlength="6" autocomplete="new-password"><div class="err">${esc(err)}</div><button class="btn" id="f2">Save new password</button>`}
+ <p><button class="link" id="back">← Back to login</button></p></div></div>`;
+ const su=mode==='signup';
+ return `<div class="auth"><div class="brand">👛 PocketWise</div><div class="mute" style="margin:-8px 0 12px">${syncTxt()}</div><div class="card"><div class="tabs"><button id="tl" class="${su?'':'on'}">Log in</button><button id="ts" class="${su?'on':''}">Sign up</button></div>
+ ${su?`<label for="n">Name</label><input id="n" autocomplete="name" value="${esc(dr.n||'')}">`:''}
+ <label for="e">Email</label><input id="e" type="email" autocomplete="email" value="${esc(dr.e||'')}"><label for="p">Password</label><input id="p" type="password" autocomplete="${su?'new-password':'current-password'}">
+ ${su&&cloudOn()?'<p class="mute">Use the same email and password on any phone or computer to see your data.</p>':''}${su&&!cloudOn()?`<label for="q">Security question</label><select id="q">${QS.map(q=>`<option ${q===dr.q?'selected':''}>${esc(q)}</option>`).join('')}</select><label for="a">Your answer</label><input id="a" value="${esc(dr.a||'')}"><p class="mute">Only you should know this. You will use it if you forget your password.</p><p class="mute">Already have an account on another device? Go to Log in and choose Restore a backup.</p>`:''}
+ <div class="err">${esc(err)}</div><div class="ok">${esc(msg)}</div>
+ <button class="btn" id="sub" style="width:100%">${su?'Create account':'Log in'}</button>
+ ${su?'':'<p style="text-align:center"><button class="link" id="fg">Forgot password?</button></p><div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px" class="mute"><hr style="flex:1;border:0;border-top:1px solid var(--line)">or<hr style="flex:1;border:0;border-top:1px solid var(--line)"></div><button class="btn ghost" id="demo" style="width:100%">✨ Try the demo account</button><p class="mute" style="text-align:center;margin:8px 0 0">Opens sample student data. Nothing to sign up for.</p>'+restoreHTML()}</div></div>`}
+
+function bindAuth(){const g=i=>$(i)&&$(i).value,keep=()=>{['n','e','q','a'].forEach(k=>{if($('#'+k))dr[k]=$('#'+k).value});if($('#fe'))dr.fe=$('#fe').value;if($('#fa'))dr.fa=$('#fa').value;if($('#rst'))dr.rt=$('#rst').value};
+ if($('#demo'))$('#demo').onclick=()=>{dr={};const d=db.users['demo@pocketwise.com'];if(!d||d.v!==6)db.users['demo@pocketwise.com']=demoUser();db.cur='demo@pocketwise.com';save();view='app';tab='home';err=msg='';render()};
+ if(mode==='forgot'){$('#back').onclick=()=>{mode='login';err='';fp={step:1};dr={};render()};
+  if($('#f1'))$('#f1').onclick=async()=>{keep();const e=norm(g('#fe'));
+   if(cloudOn()){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){err='Enter a valid email address.';return render()}
+    try{await fbAuth.sendPasswordResetEmail(e);mode='login';msg='If that email has an account, a reset link is on its way. Check your inbox and spam.';err='';dr={e};fp={step:1}}catch(x){err=authMsg(x)}return render()}
+   if(!db.users[e]){err='No account found with that email.';return render()}fp={step:2,email:e};err='';render()};
+  if($('#f2'))$('#f2').onclick=async()=>{keep();const u=db.users[fp.email],ans=norm(g('#fa')),np=g('#fn');
+   const ok=u.salt?(await hsh(ans,u.salt))===u.a:ans===u.a;if(!ok){err='That answer does not match. Try again.';return render()}
+   if(np.length<6){err='Use at least 6 characters.';return render()}
+   if(!u.salt)u.salt=rnd();u.pw=await hsh(np,u.salt);u.a=await hsh(ans,u.salt);save();mode='login';msg='Password updated. Log in with your new password.';err='';dr={e:fp.email};fp={step:1};render()};return}
+ $('#tl').onclick=()=>{keep();mode='login';err=msg='';render()};$('#ts').onclick=()=>{keep();mode='signup';err=msg='';render()};
+ if($('#rsf'))$('#rsf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#rst').value=r.result;dr.rt=r.result};r.readAsText(f)};
+ if($('#rsb'))$('#rsb').onclick=()=>{keep();rm=restoreAccount(dr.rt||'');if(rm.ok){dr.rt='';mode='login';msg='';err=''}render()};
+ if($('#fg'))$('#fg').onclick=()=>{keep();dr.fe=dr.e||'';mode='forgot';err=msg='';render()};
+ $('#sub').onclick=async()=>{keep();const e=norm(g('#e')||''),p=g('#p');err=msg='';
+  if(!e||!p){err='Enter your email and password.'}
+  else if(mode==='signup'){if(!g('#n').trim())err='Enter your name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))err='Enter a valid email address.';else if(p.length<6)err='Password needs at least 6 characters.';else if(!cloudOn()&&!norm(g('#a')))err='Answer your security question.';else if(!cloudOn()&&db.users[e])err='That email already has an account.';
+   else if(cloudOn()){try{const c=await fbAuth.createUserWithEmailAndPassword(e,p);db.users[e]={name:g('#n').trim(),salt:'',pw:'',q:'',a:'',carry:0,carried:false,budgets:zero(),tx:[],goal:null};db.cur=e;await cloudStart(c.user,e);save();dr={};view='app';tab='add'}catch(x){err=authMsg(x)}}
+   else{const salt=rnd();db.users[e]={name:g('#n').trim(),salt,pw:await hsh(p,salt),q:g('#q'),a:await hsh(norm(g('#a')),salt),carry:0,carried:false,budgets:Object.fromEntries(CATS.map(c=>[c,0])),tx:[],goal:null};db.cur=e;save();dr={};view='app';tab='add'}}
+  else if(cloudOn()&&e!==DEMO){let c=null,lu=db.users[e];
+   try{c=await fbAuth.signInWithEmailAndPassword(e,p)}catch(x){
+    const code=x&&x.code||'';
+    /* older account that only exists on this device: check the local password, then move it to the cloud */
+    if(lu&&lu.salt&&['auth/user-not-found','auth/invalid-credential','auth/invalid-login-credentials'].includes(code)&&(await hsh(p,lu.salt))===lu.pw){
+     try{c=await fbAuth.createUserWithEmailAndPassword(e,p)}catch(y){err=authMsg(y)}}
+    else err=authMsg(x)}
+   if(c){if(!db.users[e])db.users[e]={name:(c.user.displayName||'Student'),salt:'',pw:'',q:'',a:'',carry:0,carried:false,budgets:zero(),tx:[],goal:null};
+    db.cur=e;await cloudStart(c.user,e);save();dr={};rm={t:'',ok:false};view='app';tab='home'}}
+  else{const u=db.users[e];let ok=false;if(u){if(u.salt)ok=(await hsh(p,u.salt))===u.pw;else if(u.pw===p){ok=true;u.salt=rnd();u.pw=await hsh(p,u.salt);u.a=await hsh(u.a,u.salt);save()}}
+   if(!ok)err='Email or password is incorrect.';else{db.cur=e;save();dr={};rm={t:'',ok:false};view='app';tab='home'}}
+  render()}}
+
+const SRC=['Allowance','Tutoring fees','Part-time job','Other'];
+const monthsLeft=g=>Math.max(1,Math.ceil((new Date(g.date)-new Date())/2592e6));
+function tipFor(u,s){
+ if(s.inc<=0)return 'Add your income on the Add tab so Penny can build tips around it.';
+ if(!u.goal)return `You have ${inr(Math.max(0,s.avail))} available. Set a goal and Penny will show how much to save each month.`;
+ const g=u.goal,need=Math.max(0,(g.target-g.saved)/monthsLeft(g));
+ if(need===0)return `Goal reached! ${esc(g.name)} is fully funded. Time to set a new one.`;
+ const planned=s.inc-s.bud,flex=['Fun','Food','Other','Transport','Recharge'].sort((a,b)=>s.sp[b]-s.sp[a])[0];
+ if(s.bud===0)return `To reach ${esc(g.name)} you need to save ${inr(need)} a month. Add budgets so Penny can check if your plan fits.`;
+ if(s.spent>s.bud)return `You have spent ${inr(s.spent-s.bud)} more than your total budget. Pause ${flex} spending now to protect your ${inr(need)} monthly goal saving.`;
+ if(planned<need)return `Your budget leaves ${inr(planned)}, but ${esc(g.name)} needs ${inr(need)} a month. Trim ${inr(need-planned)} from ${flex} (your budget there is ${inr(s.b[flex])}) to get on track.`;
+ if(s.avail<need)return `You are ${inr(need-s.avail)} short of this month’s goal saving at the current pace. Keep the rest of the month under budget, starting with ${flex}.`;
+ return `You are on track. Your budget leaves ${inr(planned)} and ${esc(g.name)} needs ${inr(need)} a month. Move ${inr(need)} to your goal when the month ends.`}
+
+function catBar(c,sp,l){const r=l?sp/l:0;return `<div class="cat"><div class="row"><b>${c}</b><span class="mute">${l?`${inr(sp)} spent of ${inr(l)}`:`${inr(sp)} spent · no budget set`}</span></div><div class="bar ${bstat(sp,l)==='red'?'over':bstat(sp,l)==='amber'?'warn':''}"><i style="width:${l?pct(sp,l):0}%"></i></div></div>`}
+
+function appHTML(){const u=U();applyRec(u);const nav=[['home','🏠','Home'],['add','➕','Add'],['insights','📈','Insights'],['budget','📊','Budget'],['goal','🎯','Goal'],['tips','💡','Tips']];
+ return `<div class="wrap"><div class="top"><div><h2>Hi, ${esc(u.name.split(' ')[0])} 👋</h2><span class="mute">${mlabel(CUR())} · ${syncTxt()}</span></div><button class="btn ghost sm" id="out">Log out</button></div>
+ ${{home:homeHTML,add:addHTML,insights:insHTML,budget:budHTML,goal:goalHTML,tips:tipsHTML,tests:testsHTML,feedback:fbHTML}[tab](u)}</div>
+ <nav class="nav">${nav.map(n=>`<button data-t="${n[0]}" class="${tab===n[0]?'on':''}">${n[1]}<br>${n[2]}</button>`).join('')}</nav>`}
+
+function homeHTML(u){const s=stats(u),g=u.goal;
+ const al=CATS.map(c=>{const l=s.b[c],sp=s.sp[c],st=bstat(sp,l);if(st==='red')return `<div class="alert over">⚠️ <b>${c}</b> is over budget by ${inr(sp-l)} (${inr(sp)} spent of ${inr(l)}).</div>`;
+  if(st==='amber')return `<div class="alert warn">🟡 <b>${c}</b> has used ${Math.round(sp/l*100)}% of its budget. ${inr(l-sp)} left.</div>`;return ''}).join('');
+ const gp=g?pct(g.saved,g.target):0;
+ return `<div class="hero"><div style="opacity:.8">Available balance</div><div class="big">${inr(s.avail)}</div>
+ <div class="chips"><div class="chip">Income<b>${inr(s.inc)}</b></div><div class="chip">Spent this month<b>${inr(s.spent)}</b></div><div class="chip">Carried over<b>${inr(s.carry)}</b></div>${s.sv?`<div class="chip">Moved to goal<b>${inr(s.sv)}</b></div><div class="chip">Free to spend<b>${inr(s.free)}</b></div>`:''}</div></div>
+ ${al}<div class="alert tip">💡 <b>Penny’s tip:</b> ${tipFor(u,s)}</div>
+ <div class="grid"><div class="card"><h3>Last month’s savings</h3>
+  ${s.carry?`<p class="mute">You added ${inr(s.carry)} to this month.</p><button class="btn ghost sm" id="undo">Remove it</button>`
+  :`<p class="mute">Add what you saved last month to this month’s balance.</p><div class="row"><input id="cv" type="number" min="0" placeholder="Amount" class="grow"><button class="btn sm" id="addc">Add</button></div><div class="err" id="ce"></div>`}</div>
+ <div class="card"><h3>Your goal</h3>${g?`<p style="margin:6px 0"><b>${esc(g.name)}</b> ${g.saved>=g.target?'<b style="color:var(--mint)">Achieved 🎉</b>':`<span class="mute">${inr(g.saved)} of ${inr(g.target)}</span>`}</p><div class="bar"><i style="width:${gp}%"></i></div><p class="mute">${Math.round(gp)}% done · by ${g.date}</p>`:`<p class="mute">No goal yet.</p><button class="btn sm" data-t="goal">Set a goal</button>`}</div></div>
+ <div class="card"><h3>Budget and spending</h3>${CATS.filter(c=>s.b[c]>0||s.sp[c]>0).map(c=>catBar(c,s.sp[c],s.b[c])).join('')||'<p class="mute">Set budgets to see progress here.</p>'}</div>`}
+
+function addForm(u){const ex=xt==='expense';
+ const list=[...u.tx].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,hn);
+ return `<div class="card">${segs()}
+ <div class="row"><div class="grow"><label for="xc">${ex?'Category':'Source'}</label><select id="xc">${(ex?CATS:SRC).map(c=>`<option>${c}</option>`).join('')}</select></div>
+ <div class="grow"><label for="xa">Amount (₹)</label><input id="xa" type="number" min="0" inputmode="decimal"></div></div>
+ <label for="xn">Note</label><input id="xn" placeholder="Optional">
+ ${ex?`<label style="display:flex;gap:8px;align-items:center"><input id="sp" type="checkbox" style="width:auto"> Split with roommates</label><div id="spw" style="display:none"><label for="pp">Number of people (including you)</label><input id="pp" type="number" min="2" value="2"></div>`:''}
+ <div class="err" id="xe"></div><button class="btn" id="xadd">Save ${xt}</button></div>
+ <div class="card"><h3>History</h3>${list.length?list.map(e=>`<div class="item"><div><b>${esc(e.cat)}</b> <span class="mute">${esc(e.note||'')}<br>${e.date}</span></div><div class="row"><span class="amt" style="color:${e.type==='income'?'var(--mint)':'inherit'}">${e.type==='income'?'+':'−'}${inr(e.amt)}</span><button class="link" data-del="${e.id}" aria-label="Delete entry">✕</button></div></div>`).join(''):'<p class="mute">Nothing here yet. Add your first entry above.</p>'}${u.tx.length>hn?'<button class="btn ghost sm" id="more" style="margin-top:10px">Show more</button>':''}</div>`}
+
+function insChart(u){const ms=[...new Set([CUR(),...u.tx.map(x=>x.date.slice(0,7))])].sort().reverse();if(!ms.includes(mon))mon=CUR();
+ const sp=spentBy(u,mon),tot=Object.values(sp).reduce((a,b)=>a+b,0),rows=CATS.filter(c=>sp[c]>0).sort((a,b)=>sp[b]-sp[a]),mx=Math.max(1,...rows.map(c=>sp[c]));
+ return `<div class="card"><div class="row" style="justify-content:space-between"><h3>Spending by category</h3><select id="ms" aria-label="Month" style="width:auto">${ms.map(m=>`<option value="${m}" ${m===mon?'selected':''}>${mlabel(m)}</option>`).join('')}</select></div>
+ <p class="mute">Total spent ${inr(tot)}</p>${rows.length?rows.map(c=>`<div class="cat"><div class="row"><b>${c}</b><span class="mute">${inr(sp[c])} · ${Math.round(sp[c]/tot*100)}%</span></div><div class="bar"><i style="width:${sp[c]/mx*100}%;background:var(--pri)"></i></div></div>`).join(''):'<p class="mute">No expenses in this month.</p>'}</div>`}
+
+function budHTML(u){const s=stats(u);
+ return `<div class="card"><h3>Budgets for ${mlabel(CUR())}</h3><p class="mute">Income this month: <b>${inr(s.inc)}</b>. Budgets cannot add up to more than this.${s.inc?'':' Add income on the Add tab to check budgets against it.'}</p>
+ ${CATS.map(c=>`<label for="b${c}">${c} <span class="mute">· spent ${inr(s.sp[c])}</span></label><input class="bi" id="b${c}" data-c="${c}" type="number" min="0" value="${s.b[c]||''}">`).join('')}
+ <div id="sum" style="margin:16px 0"></div><button class="btn" id="bsave">Save budget</button></div>`}
+
+function goalHTML(u){const g=u.goal,mn=new Date(Date.now()+864e5).toLocaleDateString('en-CA'),pr=g?pct(g.saved,g.target):0;
+ return (g?`<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(g.name)}</h3>${g.saved>=g.target?'<b style="color:var(--mint)">Achieved 🎉</b>':''}</div><div class="bar"><i style="width:${pr}%"></i></div>
+ <p class="mute">${Math.round(pr)}% · ${inr(g.saved)} of ${inr(g.target)} · by ${g.date}</p><div class="row"><input id="gadd" type="number" min="0" placeholder="Add savings (₹)" class="grow"><button class="btn sm" id="gaddb">Add savings</button></div><div class="err" id="ga"></div></div>`:'')
+ +`<div class="card"><h3>${g?'Edit goal':'New savings goal'}</h3><label for="gn">What are you saving for?</label><input id="gn" value="${esc(g?g.name:'')}" placeholder="e.g. New laptop">
+ <div class="row"><div class="grow"><label for="gt">Target (₹)</label><input id="gt" type="number" min="1" value="${g?g.target:''}"></div><div class="grow"><label for="gd">Target date</label><input id="gd" type="date" min="${mn}" value="${g?g.date:''}"></div></div>
+ <div class="err" id="ge"></div><div class="row"><button class="btn" id="gsave">Save goal</button>${g?'<button class="btn ghost" id="gdel">Remove goal</button>':''}</div></div>`}
+
+const TIPS=[['Track every rupee','Note each spend the moment it happens. Small purchases like chai and snacks add up faster than any single big bill.'],
+['Pay yourself first','When your allowance arrives, move a small fixed amount to savings before spending anything else.'],
+['Use the 50/30/20 idea','Aim for about half on needs, thirty percent on wants and the rest for savings. Adjust it to fit your hostel or home costs.'],
+['Cook or share meals','Eating out daily is the biggest leak for many students. Cooking with friends cuts costs and is more fun.'],
+['Buy used books','Check seniors, libraries and second-hand sellers before paying full price for textbooks.'],
+['Wait 24 hours','For any non-essential purchase, wait one day. If you still want it tomorrow, it is a real need.'],
+['Split bills fairly','Shared costs like groceries and internet should be split in writing, so no friendship pays the price.'],
+['Use student discounts','Carry your student ID. Many metro passes, software tools and shops offer cheaper student rates.'],
+['Keep a small buffer','Try to hold back a little each month for surprise costs, like a repair or a trip home.'],
+['Review every month','Spend ten minutes at month end comparing budget and actual spending. Fix one habit at a time.']];
+function tipsHTML(){return tipsGrid()+backupCard()+(db.cur==='demo@pocketwise.com'?teamCard():'')}
+function tipsGrid(){return `<div class="grid">${TIPS.map(t=>`<div class="card"><h3>${t[0]}</h3><p class="mute" style="margin:8px 0 0">${t[1]}</p></div>`).join('')}</div>`}
+
+function demoUser(){let id=Date.now();const now=new Date(),tx=[];
+ for(let m=0;m<3;m++){const mk=d=>new Date(now.getFullYear(),now.getMonth()-m,m?d:Math.min(d,now.getDate())).toLocaleDateString('en-CA'),k=1+.1*m,
+  e=(cat,amt,note,d)=>tx.push({id:id++,type:'expense',cat,amt:Math.round(amt),note,date:mk(d)}),i=(s,amt,d)=>tx.push({id:id++,type:'income',cat:s,amt,note:'',date:mk(d)});
+  i('Allowance',15000,1);if(!m)tx.push({id:id++,type:'income',cat:'Carry-over',amt:1500,note:'Savings from last month',date:mk(1),carry:true});i('Tutoring fees',5000,2);e('Rent',7000,'Hostel rent',1);e('Food',1800,'Mess fees',2);e('Food',1250,'Groceries',5);e('Food',1250,'Canteen and snacks',9);
+  e('Transport',800,'Metro pass',3);e('Transport',500,'Auto rides',8);e('Books',900,'Textbooks',4);e('Fun',1200*k,'Movie with friends',10);e('Recharge',399,'Mobile recharge',6);e('Health',300,'Pharmacy',7);e('Other',400*k,'Stationery',11)}
+ return{name:'Demo Student',pw:'demo123',q:QS[0],a:'tommy',v:6,rec:[{id:1,cat:'Recharge',amt:399,note:'Mobile recharge',day:6,on:true,last:CUR()}],budgets:{Food:4000,Rent:7000,Transport:1500,Books:1500,Fun:2000,Recharge:500,Health:500,Other:1000},tx,
+  goal:{name:'New laptop',target:40000,saved:10000,date:new Date(now.getFullYear(),now.getMonth()+5,now.getDate()).toLocaleDateString('en-CA')}}}
+
+
+let impMsg='',hn=40,sdb=null,fbS=[],blS=[];const FBL=()=>sdb?fbS:(db.fb||[]),BLL=()=>sdb?blS:(db.bl||[]);
+const SEV={High:3,Medium:2,Low:1};
+const bstat=(sp,l)=>l>0&&sp>l?'red':l>0&&sp/l>=.8?'amber':'ok',share=(a,n)=>Math.round(a/n*100)/100,capOk=(t,i)=>i<=0||t<=i,pct=(s,t)=>Math.min(100,s/t*100);
+const segs=()=>`<div class="tabs">${[['expense','Expense'],['income','Income'],['import','Import'],['rec','Repeat']].map(a=>`<button data-x="${a[0]}" class="${xt===a[0]?'on':''}">${a[1]}</button>`).join('')}</div>`;
+const prevM=()=>{const d=new Date(+CUR().slice(0,4),+CUR().slice(5)-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function addHTML(u){if(xt==='import')return `<div class="card">${segs()}${importHTML()}</div>`;if(xt==='rec')return `<div class="card">${segs()}${recHTML(u)}</div>`;return addForm(u)}
+/* US13 import */
+const validDate=d=>{const y=+d.slice(0,4),m=+d.slice(5,7),n=+d.slice(8,10),t=new Date(y,m-1,n);return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===n};
+const sampleCsv=()=>{const m=CUR();return `date,description,amount,type,reference\n${m}-02,Swiggy order,320,debit,U1001\n${m}-03,Uber ride,180,debit,U1002\n${m}-04,Amazon books,650,debit,U1003\n${m}-05,Pocket money,3000,credit,U1004\n${m}-02,Swiggy order,320,debit,U1001\n${m}-06,Chai,20,debit,U1005\n${m}-06,Chai,20,debit,U1006`};
+const loadXlsx=()=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const guess=n=>/swiggy|zomato|food|cafe|restaurant|canteen|mess/i.test(n)?'Food':/uber|ola|metro|bus|rapido|auto|irctc/i.test(n)?'Transport':/book|amazon|stationery/i.test(n)?'Books':/recharge|jio|airtel/i.test(n)?'Recharge':/pharma|medic|hospital|clinic/i.test(n)?'Health':/movie|netflix|game|spotify/i.test(n)?'Fun':/rent|hostel/i.test(n)?'Rent':'Other';
+function importHTML(){return `<p class="mute" style="margin-top:12px">Upload a UPI or bank statement (CSV or Excel with a date column and either an amount column or debit and credit columns) or paste it below. Rows already imported are skipped.</p>
+ <input id="impf" type="file" accept=".csv,.txt,.xlsx,.xls,.pdf" aria-label="Statement file"><label for="imp">Statement text</label><textarea id="imp" rows="7" style="width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:inherit"></textarea>
+ <div class="${/^Added/.test(impMsg)?'ok':'err'}">${esc(impMsg)}</div><div class="row"><button class="btn" id="impb">Import transactions</button><button class="btn ghost" id="imps">Use sample file</button></div>`}
+function doImport(u,t){const L=t.split(/\r?\n/).filter(x=>x.trim());if(L.length<2)return 'Add a header row and at least one transaction.';
+ const sp=l=>l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.trim().replace(/^"|"$/g,'')),H=sp(L[0]).map(x=>x.toLowerCase()),f=re=>H.findIndex(x=>re.test(x)),
+ di=f(/date/),ai=f(/^(amount|amt)/),dbi=f(/^(debit|withdrawal|dr amount)/),cri=f(/^(credit|deposit|cr amount)/),ni=f(/desc|narr|detail|note|payee|merchant/),ti=f(/^(type|dr\/cr|txn type|transaction type)$/),ri=f(/ref|utr|txn id|transaction id|^id$/);
+ if(di<0||(ai<0&&dbi<0&&cri<0))return 'The file needs a date column and an amount (or debit and credit) column.';
+ const num=x=>parseFloat(String(x||'').replace(/[₹,\s]/g,'')),key=x=>[x.date,x.type,Math.round(x.amt*100),(x.note||'').toLowerCase()].join('|'),
+ refs=new Set(u.tx.filter(x=>x.ref).map(x=>x.ref)),have={},fileN={};u.tx.forEach(x=>{if(!x.ref){const k=key(x);have[k]=(have[k]||0)+1}});
+ let add=0,dup=0,bad=0,k=0;
+ L.slice(1).forEach(l=>{const c=sp(l);let d=c[di]||'';const m=d.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);if(m)d=`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  let a=NaN,inc=false;if(ai>=0&&num(c[ai])){a=num(c[ai]);inc=/^(cr|credit|received|income)/i.test(c[ti]||'')}else{const cr=num(c[cri]),dr=num(c[dbi]);if(cr>0){a=cr;inc=true}else if(dr>0)a=dr}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!validDate(d)||isNaN(a)||a===0){bad++;return}
+  const note=c[ni]||'',ref=ri>=0?(c[ri]||'').trim():'',x={id:Date.now()+(++k),type:inc?'income':'expense',amt:Math.abs(a),note,date:d,cat:inc?'Other':guess(note)};
+  if(ref){if(refs.has(ref)){dup++;return}refs.add(ref);x.ref=ref}else{const kk=key(x);fileN[kk]=(fileN[kk]||0)+1;if(fileN[kk]<=(have[kk]||0)){dup++;return}}
+  u.tx.push(x);add++});
+ save();return `Added ${add} transaction${add==1?'':'s'}, skipped ${dup} duplicate${dup==1?'':'s'}${bad?`, ${bad} unreadable row${bad==1?'':'s'}`:''}.`}
+/* US15 recurring */
+function applyRec(u){u.rec=u.rec||[];let ch=false;const cur=CUR();u.rec.forEach(r=>{if(!r.on)return;while(r.last<cur){const y=+r.last.slice(0,4),m=+r.last.slice(5),n=new Date(y,m,1),nm=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');let d=Math.min(r.day,28);if(nm===cur&&d>+today().slice(8))break;
+  u.tx.push({id:Date.now()+Math.floor(Math.random()*1e6),type:'expense',cat:r.cat,amt:r.amt,note:(r.note||'Recurring')+' (recurring)',date:nm+'-'+String(d).padStart(2,'0')});r.last=nm;ch=true}});if(ch)save()}
+function recHTML(u){const R=u.rec||[];return `<p class="mute" style="margin-top:12px">A repeating expense is added on its day each month, starting with the next due date.</p>
+ <div class="row"><div class="grow"><label for="rc">Category</label><select id="rc">${CATS.map(c=>`<option ${c==='Recharge'?'selected':''}>${c}</option>`).join('')}</select></div><div class="grow"><label for="ra">Amount (₹)</label><input id="ra" type="number" min="0"></div><div class="grow"><label for="rd">Day of month (1-28)</label><input id="rd" type="number" min="1" max="28" value="1"></div></div>
+ <label for="rn">Note</label><input id="rn" placeholder="e.g. Mobile recharge"><div class="err" id="re"></div><button class="btn" id="radd">Start repeating</button>
+ <h3 style="margin-top:20px">Your repeating expenses</h3>${R.length?R.map(r=>`<div class="item"><div><b>${esc(r.cat)}</b> ${inr(r.amt)} <span class="mute">on day ${r.day} · ${r.on?'Active':'Stopped, no entries created'}<br>${esc(r.note||'')}</span></div><div class="row"><button class="btn ghost sm" data-rt="${r.id}">${r.on?'Stop':'Resume'}</button><button class="link" data-rd="${r.id}" aria-label="Delete">✕</button></div></div>`).join(''):'<p class="mute">None yet.</p>'}`}
+/* US14 report */
+const months6=()=>{const r=[],n=new Date();for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);r.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}return r};
+const repData=u=>{const ms=months6();return{ms,inc:ms.map(m=>sum(inM(u,m,'income'))),sp:ms.map(m=>spentBy(u,m)),tot:ms.map(m=>sum(inM(u,m,'expense')))}};
+const catTot=(r,c)=>r.sp.reduce((a,x)=>a+x[c],0);
+function repText(u){const r=repData(u);return `PocketWise report for ${u.name}\n`+r.ms.map((m,i)=>`${mlabel(m)}: income ${inr(r.inc[i])}, spent ${inr(r.tot[i])}`).join('\n')+'\n\nBy category (6 months)\n'+CATS.map(c=>`${c}: ${inr(catTot(r,c))}`).join('\n')}
+function insHTML(u){const r=repData(u),sh=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleString('en-IN',{month:'short'}),td='align="right"';
+ return insChart(u)+`<div class="card"><h3>Semester report</h3><p class="mute">Totals by month and category for your last six months. Only your data is included.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:560px"><tr><th align="left">Category</th>${r.ms.map(m=>`<th ${td}>${sh(m)}</th>`).join('')}<th ${td}>Total</th></tr>
+ ${CATS.map(c=>`<tr style="border-top:1px solid var(--line)"><td>${c}</td>${r.sp.map(x=>`<td ${td}>${inr(x[c])}</td>`).join('')}<td ${td}><b>${inr(catTot(r,c))}</b></td></tr>`).join('')}
+ <tr style="border-top:2px solid var(--line)"><td><b>Spent</b></td>${r.tot.map(x=>`<td ${td}><b>${inr(x)}</b></td>`).join('')}<td ${td}><b>${inr(sum2(r.tot))}</b></td></tr><tr><td>Income</td>${r.inc.map(x=>`<td ${td}>${inr(x)}</td>`).join('')}<td ${td}>${inr(sum2(r.inc))}</td></tr></table></div>
+ <button class="btn sm" id="share" style="margin-top:12px">Share report</button><div class="ok" id="shm"></div><textarea id="shx" readonly rows="9" style="display:none;width:100%;margin-top:8px;border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)">${esc(repText(u))}</textarea></div>`}
+const sum2=a=>a.reduce((x,y)=>x+y,0);
+/* US06 tests */
+function runTests(){const c=CUR(),pm=prevM(),mk=(type,cat,amt,m)=>({type,cat,amt,date:(m||c)+'-05'}),
+ u={carry:0,budgets:{},tx:[mk('income','Allowance',15000),mk('income','Tutoring fees',5000),mk('expense','Food',1800),mk('expense','Food',1200),mk('expense','Rent',5000),mk('expense','Fun',600),mk('expense','Food',9999,pm)]},s=stats(u),s2=stats({...u,tx:[...u.tx,{type:'income',cat:'Carry-over',amt:1500,carry:true,date:c+'-05'}]});
+ const T=[['Total income this month',20000,s.inc],['Spent this month ignores last month',8600,s.spent],['Available balance = income − expenses',11400,s.avail],['Balance with ₹1,500 carried over',12900,s2.avail],['Food total for the month',3000,s.sp.Food],['80% of budget shows amber (3000 of 3750)','amber',bstat(3000,3750)],['Below 80% shows no alert (5000 of 10000)','ok',bstat(5000,10000)],['Over budget shows red (600 of 500)','red',bstat(600,500)],['Split ₹900 among 3 people',300,share(900,3)],['Split ₹100 among 3 rounds to 2 places',33.33,share(100,3)],['Budgets of ₹21,000 on ₹20,000 income are rejected',false,capOk(21000,20000)],['Goal progress, ₹10,000 of ₹40,000',25,pct(10000,40000)]];
+ return T.map((t,i)=>({id:'TC'+String(i+1).padStart(2,'0'),name:t[0],exp:String(t[1]),act:String(t[2]),pass:String(t[1])===String(t[2])}))}
+function testsHTML(u){const t=u.tests,b=u.bugs||[];return `<div class="card"><button class="link" data-t="tips">← Back</button><h3>Test cases (12)</h3><p class="mute">Checks totals and budget calculations against expected values. Results are recorded here.</p><button class="btn" id="runt">Run all tests</button>
+ ${t?`<p class="${t.res.every(r=>r.pass)?'ok':'err'}">${t.res.filter(r=>r.pass).length} of ${t.res.length} passed · ${new Date(t.at).toLocaleString('en-IN')}</p>`+t.res.map(r=>`<div class="item"><div><b>${r.id}</b> ${esc(r.name)}<br><span class="mute">Expected ${esc(r.exp)} · Got ${esc(r.act)}</span></div><b style="color:var(--${r.pass?'mint':'red'})">${r.pass?'Pass':'Fail'}</b></div>`).join(''):''}</div>
+ <div class="card"><h3>Bug log</h3>${b.length?b.map(x=>`<div class="item"><div><b>${x.key}</b> ${esc(x.test)}<br><span class="mute">Expected ${esc(x.exp)}, got ${esc(x.act)}. Copy into Jira.</span></div></div>`).join(''):'<p class="mute">No mismatches. Any failed test is logged here as a bug to copy into Jira.</p>'}${b.length?'<button class="btn sm" id="jira" style="margin-top:10px">Copy bugs as Jira CSV</button><div class="ok" id="jm"></div><textarea id="jx" readonly rows="6" style="display:none;width:100%"></textarea>':''}</div>`}
+/* US12 feedback */
+function topIssues(){const m={};FBL().forEach(f=>{if(!f.issue)return;const k=f.issue.toLowerCase(),o=m[k]=m[k]||{t:f.issue,n:0,sev:'Low'};o.n++;if(SEV[f.sev]>SEV[o.sev])o.sev=f.sev});return Object.values(m).sort((a,b)=>b.n-a.n||SEV[b.sev]-SEV[a.sev]).slice(0,3)}
+function fbHTML(){const F=FBL(),B=BLL(),ppl=new Set(F.filter(f=>f.week).map(f=>f.name.toLowerCase())),avg=k=>F.length?(F.reduce((a,f)=>a+f[k],0)/F.length).toFixed(1):'–',top=topIssues(),sc=id=>`<select id="${id}">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select>`;
+ return `<div class="card"><button class="link" data-t="tips">← Back</button><h3>Tester feedback</h3><p class="mute">Each tester uses the app for a week with dummy entries, then fills this in. ${sdb?'Responses from all testers appear below.':'Responses are saved on this device only.'}</p>
+ <label for="fn">Tester name</label><input id="fn"><div class="row"><div class="grow"><label for="fe">Easy to use (1-5)</label>${sc('fe')}</div><div class="grow"><label for="fu">Useful (1-5)</label>${sc('fu')}</div><div class="grow"><label for="fs">Issue severity</label><select id="fs"><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+ <label for="fi">Biggest issue found (optional)</label><input id="fi"><label style="display:flex;gap:8px;align-items:center"><input id="fw" type="checkbox" style="width:auto"> I used the app for a full week</label><div class="err" id="fer"></div><button class="btn" id="fadd">Submit feedback</button></div>
+ <div class="card"><h3>Summary</h3><p>${ppl.size} of 5 testers completed a week · ${F.length} response${F.length==1?'':'s'}</p><p class="mute">Average ease ${avg('e')}/5 · Average usefulness ${avg('u')}/5</p>
+ <h3 style="margin-top:14px">Top three issues</h3>${top.length?top.map((x,i)=>`<div class="item"><div>${i+1}. ${esc(x.t)} <span class="mute">(${x.n} report${x.n>1?'s':''}, ${x.sev})</span></div></div>`).join('')+'<button class="btn sm" id="tobl" style="margin-top:10px">Add to backlog</button>':'<p class="mute">No issues reported yet.</p>'}</div>
+ <div class="card"><h3>Backlog</h3>${B.length?B.map(b=>`<div class="item"><div><b>${b.id}</b> ${esc(b.t)} <span class="mute">${b.sev}</span></div></div>`).join(''):'<p class="mute">Nothing added yet.</p>'}</div>`}
+const teamCard=()=>`<div class="card"><h3>For the team</h3><p class="mute">Test results and tester feedback for the sprint review.</p><div class="row"><button class="btn sm" data-t="tests">Run test cases</button><button class="btn ghost sm" data-t="feedback">Tester feedback</button></div></div>`;
+function bindApp(){const u=U(),v=i=>$(i)&&$(i).value;
+ $('#out').onclick=()=>{const was=db.cur;if(cUid)cloudPush();db.cur=null;save();if(cloudOn()&&was!==DEMO)setTimeout(()=>{cloudStop();fbAuth.signOut().catch(()=>{})},900);view='splash';mode='login';err=msg='';dr={};rm={t:'',ok:false};render()};
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{xt=b.dataset.x;render()});
+ if($('#addc'))$('#addc').onclick=()=>{const n=+v('#cv');if(!(n>0)){$('#ce').textContent='Enter an amount above zero.';return}u.tx.push({id:Date.now(),type:'income',cat:'Carry-over',amt:n,note:'Savings from last month',date:today(),carry:true});save();render()};
+ if($('#undo'))$('#undo').onclick=()=>{u.tx=u.tx.filter(x=>!(x.carry&&x.date.slice(0,7)===CUR()));save();render()};
+ if($('#sp'))$('#sp').onchange=e=>$('#spw').style.display=e.target.checked?'block':'none';
+ if($('#xadd'))$('#xadd').onclick=()=>{const amt=+v('#xa'),ex=xt==='expense';if(!(amt>0)){$('#xe').textContent='Enter an amount above zero.';return}
+  let note=v('#xn').trim(),val=amt;
+  if(ex&&$('#sp').checked){const n=Math.floor(+v('#pp'));if(!(n>=2)){$('#xe').textContent='Enter 2 or more people to split.';return}val=share(amt,n);note=(note?note+' · ':'')+`Split: ${inr(amt)} total among ${n} people`}
+  u.tx.push({id:Date.now(),type:xt,cat:v('#xc'),amt:val,note,date:today()});save();render()};
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Delete?';return}const e=u.tx.find(x=>x.id==b.dataset.del);if(e&&e.type==='saving'&&u.goal)u.goal.saved=Math.max(0,u.goal.saved-e.amt);u.tx=u.tx.filter(x=>x.id!=b.dataset.del);save();render()});
+ if($('#ms'))$('#ms').onchange=e=>{mon=e.target.value;render()};
+ if($('#bsave')){const inc=stats(u).inc,upd=()=>{const tot=[...document.querySelectorAll('.bi')].reduce((a,i)=>a+(+i.value||0),0),neg=[...document.querySelectorAll('.bi')].some(i=>+i.value<0),over=!capOk(tot,inc)||neg;
+   $('#sum').innerHTML=`<div class="row" style="justify-content:space-between"><b>Total budgeted ${inr(tot)}</b><span class="mute">Income ${inr(inc)}</span></div><div class="bar ${over?'over':''}"><i style="width:${Math.min(100,inc?tot/inc*100:0)}%"></i></div><p class="${over?'err':'mute'}">${neg?'Budgets cannot be negative.':over?`Over by ${inr(tot-inc)}. Lower some budgets.`:inc<=0?'Add your income on the Add tab to check budgets against it.':`${inr(inc-tot)} unassigned (this can go to savings).`}</p>`;$('#bsave').disabled=over;return over};
+  document.querySelectorAll('.bi').forEach(i=>i.oninput=upd);upd();
+  $('#bsave').onclick=()=>{if(upd())return;const nb=zero();document.querySelectorAll('.bi').forEach(i=>nb[i.dataset.c]=+i.value||0);u.bm=u.bm||{};u.bm[CUR()]=nb;save();tab='home';render()}}
+ if($('#gsave'))$('#gsave').onclick=()=>{const t=+v('#gt'),d=v('#gd');if(!v('#gn').trim()||!(t>0)||!d){$('#ge').textContent='Add a goal name, a target amount and a target date.';return}
+  if(d<=today()){$('#ge').textContent='Pick a date in the future.';return}
+  u.goal={name:v('#gn').trim(),target:t,date:d,saved:u.goal?u.goal.saved:0};save();tab='home';render()};
+ if($('#gaddb'))$('#gaddb').onclick=()=>{const n=+v('#gadd');if(!(n>0)){$('#ga').textContent='Enter an amount above zero.';return}const left=u.goal.target-u.goal.saved,av=stats(u).free;if(left<=0){$('#ga').textContent='This goal is already achieved.';return}if(n>left){$('#ga').textContent=`Only ${inr(left)} left to reach this goal.`;return}if(n>av){$('#ga').textContent=`You only have ${inr(Math.max(0,av))} available.`;return}u.goal.saved+=n;u.tx.push({id:Date.now(),type:'saving',cat:'Goal savings',amt:n,note:u.goal.name,date:today()});save();render()};
+ if($('#gdel'))$('#gdel').onclick=()=>{u.goal=null;save();render()}
+
+ if($('#impf'))$('#impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const n=f.name.toLowerCase();
+  if(n.endsWith('.pdf')){impMsg='PDF statements cannot be read here. Download the CSV or Excel version from your UPI app or bank and upload that.';render();return}
+  if(/\.xlsx?$/.test(n)){try{if(!window.XLSX)await loadXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});$('#imp').value=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{dateNF:'yyyy-mm-dd'})}catch(x){impMsg='Could not read that Excel file. Save it as CSV and try again.';render()}return}
+  const r=new FileReader();r.onload=()=>{$('#imp').value=r.result};r.readAsText(f)};
+ if($('#imps'))$('#imps').onclick=()=>{$('#imp').value=sampleCsv()};
+ if($('#impb'))$('#impb').onclick=()=>{impMsg=doImport(u,v('#imp'));render()};
+ if($('#radd'))$('#radd').onclick=()=>{const a=+v('#ra'),d=Math.floor(+v('#rd'));if(!(a>0)||!(d>=1&&d<=28)){$('#re').textContent='Enter an amount and a day from 1 to 28.';return}u.rec=u.rec||[];u.rec.push({id:Date.now(),cat:v('#rc'),amt:a,note:v('#rn').trim(),day:d,on:true,last:d<=+today().slice(8)?CUR():prevM()});applyRec(u);save();render()};
+ document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{const r=u.rec.find(x=>x.id==b.dataset.rt);r.on=!r.on;if(r.on)r.last=CUR();save();render()});
+ document.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{u.rec=u.rec.filter(x=>x.id!=b.dataset.rd);save();render()});
+ if($('#share'))$('#share').onclick=async()=>{const t=repText(u),m=$('#shm');try{if(navigator.share){await navigator.share({title:'My PocketWise report',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);m.textContent='Report copied. Paste it into a message to share.'}catch(e){$('#shx').style.display='block';$('#shx').select();m.textContent='Copy the text below to share.'}};
+ if($('#runt'))$('#runt').onclick=()=>{const res=runTests();u.tests={at:Date.now(),res};u.bugs=u.bugs||[];res.filter(r=>!r.pass).forEach(r=>{if(!u.bugs.some(x=>x.id===r.id))u.bugs.push({id:r.id,key:'PW-BUG-'+(u.bugs.length+1),test:r.name,exp:r.exp,act:r.act})});save();render()};
+ if($('#fadd'))$('#fadd').onclick=async()=>{const n=v('#fn').trim();if(!n){$('#fer').textContent='Enter the tester name.';return}const en={name:n,e:+v('#fe'),u:+v('#fu'),sev:v('#fs'),issue:v('#fi').trim(),week:$('#fw').checked,at:Date.now()};if(sdb){try{await sdb.collection('feedback').add(en)}catch(x){$('#fer').textContent='Could not save feedback. Try again.';return}}else{db.fb=db.fb||[];db.fb.push(en);save()}render()};
+ if($('#tobl'))$('#tobl').onclick=async()=>{const cur=BLL().map(b=>b.t.toLowerCase());let n=BLL().length;for(const x of topIssues()){if(cur.includes(x.t.toLowerCase()))continue;const it={id:'PW-BL-'+(++n),t:x.t,sev:x.sev,at:Date.now()};if(sdb){try{await sdb.collection('backlog').add(it)}catch(e){}}else{db.bl=db.bl||[];db.bl.push(it);save()}}render()};
+ if($('#more'))$('#more').onclick=()=>{hn+=40;render()};
+ if($('#jira'))$('#jira').onclick=async()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"',t='Summary,Issue Type,Priority,Description\n'+(u.bugs||[]).map(x=>[q(x.key+' '+x.test),'Bug','High',q('Test case failed in PocketWise. Expected '+x.exp+' but got '+x.act)].join(',')).join('\n'),m=$('#jm');
+  try{await navigator.clipboard.writeText(t);m.textContent='Copied. Use Jira import from CSV to create the bugs.'}catch(e){$('#jx').value=t;$('#jx').style.display='block';$('#jx').select();m.textContent='Copy the text below, then use Jira import from CSV.'}};
+ if($('#bk'))$('#bk').onclick=()=>{const m=$('#bkm');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download='pocketwise-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();m.textContent='Backup downloaded. Send it to your other device and restore it from the login screen.'}catch(e){$('#bkx').value=backupText();$('#bkx').style.display='block';m.textContent='Could not download. Copy the text below and paste it on the login screen instead.'}};
+ if($('#bkc'))$('#bkc').onclick=async()=>{const m=$('#bkm'),t=backupText();try{await navigator.clipboard.writeText(t);m.textContent='Backup text copied. Paste it under Restore a backup on your other device.'}catch(e){$('#bkx').value=t;$('#bkx').style.display='block';$('#bkx').select();m.textContent='Copy the text below and paste it on the login screen of your other device.'}};
+}
+render();initSync();
+</script></body></html>
